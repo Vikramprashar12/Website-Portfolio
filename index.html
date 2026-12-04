@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vikram Prashar — Software Developer</title>
-    <meta name="description" content="Software developer. I turn multi-month manual processes into five-click operations." />
-    <meta property="og:title" content="Vikram Prashar — Software Developer" />
+    <title>Vikram Prashar — Backend Software Engineer</title>
+    <meta name="description" content="Backend software engineer. I turn multi-month manual processes into five-click operations." />
+    <meta property="og:title" content="Vikram Prashar — Backend Software Engineer" />
     <meta property="og:description" content="I turn multi-month manual processes into five-click operations." />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
@@ -18,9 +18,10 @@
     <header class="nav">
       <a class="nav__mark" href="#top"><img class="nav__mark-logo" src="assets/logo.svg" alt="" width="23" height="26" /> Vikram Prashar </a>
       <nav class="nav__links" id="nav-links" aria-label="Sections">
-        <a href="#work">Work</a>
+        <a href="#work">Projects</a>
         <a href="#experience"> Experience </a>
-        <a href="#footer"> Contact </a>
+        <a href="https://github.com/Vikramprashar12">GitHub</a>
+        <a href="https://www.linkedin.com/in/vprashar/">LinkedIn</a>
         <a class="btn btn--ghost" href="./assets/Vikram Prashar.pdf" download> Résumé &darr;</a>
       </nav>
       <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
@@ -33,7 +34,7 @@
         <div class="hero__text">
           <p class="pill"><span class="pill__dot" aria-hidden="true"></span>Available for full-time roles</p>
           <h1 class="hero__name">Vikram<br /><span>Prashar</span></h1>
-          <p class="hero__lede">I turn multi-month manual processes into five-click operations. Full Stack Software Developer</p>
+          <p class="hero__lede">I turn multi-month manual processes into five-click operations. Backend Software Engineer</p>
         </div>
         <div class="hero__portrait para">
           <img
@@ -48,7 +49,7 @@
 
       <section class="strip rv" aria-label="Currently">
         <p class="label label--bright">Currently</p>
-        <p class="strip__text">Data Engineer — Gathering data-driven insights for executive leadership.</p>
+        <p class="strip__text">Backend Software Engineer — Building data pipelines for HR analytics.</p>
 
         <p class="pill pill--quiet">
           <span class="strip__logo"><img src="./assets/H1-logo.svg" alt="Hydro One Logo" class="inline-logo" loading="lazy" /></span> Since 2025
@@ -178,6 +179,22 @@
             </div>
           </div>
         </div>
+        <ul class="tags" aria-label="More skills">
+          <li class="pill pill--quiet">Pandas</li>
+          <li class="pill pill--quiet">NumPy</li>
+          <li class="pill pill--quiet">FastAPI</li>
+          <li class="pill pill--quiet">Flask</li>
+          <li class="pill pill--quiet">ETL</li>
+          <li class="pill pill--quiet">GCP</li>
+          <li class="pill pill--quiet">Docker</li>
+          <li class="pill pill--quiet">Unit Testing</li>
+          <li class="pill pill--quiet">scikit-learn</li>
+          <li class="pill pill--quiet">OpenCV</li>
+          <li class="pill pill--quiet">nginx</li>
+          <li class="pill pill--quiet">MySQL</li>
+          <li class="pill pill--quiet">C++</li>
+          <li class="pill pill--quiet">React</li>
+        </ul>
       </section>
 
       <section class="section section--metrics rv" aria-label="Performance Metrics">
@@ -194,10 +211,10 @@
             <h3 class="h4">Data Pipelines</h3>
             <p class="body body--sm">I have turned multiple projects from a three-month cycle to one screen and 5 clicks.</p>
           </article>
-          <article class="card card--st at rvi">
-            <p class="stat">+46</p>
-            <h3 class="h4">Performance Metrics</h3>
-            <p class="body body--sm">Generated and maintained ETL pipelines for contractor dashboards.</p>
+          <article class="card card--stat rvi">
+            <p class="stat">30+</p>
+            <h3 class="h4">Reporting Metrics</h3>
+            <p class="body body--sm">Operational metrics and visualizations built with MySQL and Python.</p>
           </article>
           <article class="card card--stat rvi">
             <p class="stat">20,000+</p>
@@ -214,25 +231,30 @@
         </div>
 
         <div class="grid grid--2">
-          <a href="https://github.com/Vikramprashar12/Google-Voice-Tesla-Integration">
-            <article class="card rvi">
-              <div class="card__cover">
-                <img
-                  src="assets/Tesla Project.png"
-                  alt=""
-                  width="800"
-                  height="450"
-                  loading="lazy"
-                  onerror="this.parentElement.classList.add('is-empty')" />
-              </div>
-              <h3 class="h3">Voice Powered Tesla Control</h3>
-              <p class="body"> Currently working on a voice-controlled interface for using Google Assistant in Tesla vehicles.</p>
-              <ul class="tags">
-                <li class="pill pill--quiet">CLI Tool</li>
-                <li class="pill pill--quiet">Python</li>
-              </ul>
-            </article>
-          </a>
+          <article class="card rvi">
+            <a class="card__cover" href="https://github.com/Vikramprashar12/Google-Voice-Tesla-Integration">
+              <img
+                src="assets/Tesla Project.png"
+                alt="Tesla – Gemini Integration on GitHub"
+                width="800"
+                height="450"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')" />
+            </a>
+            <h3 class="h3">Tesla &ndash; Gemini Integration</h3>
+            <p class="body">
+              Voice-controlled Tesla command server that turns Gemini speech recognition into 20+ Fleet API command types, secured behind nginx
+              with SSL client-certificate authentication and rate limiting.
+            </p>
+            <ul class="tags">
+              <li class="pill pill--quiet">Python</li>
+              <li class="pill pill--quiet">FastAPI</li>
+              <li class="pill pill--quiet">Flask</li>
+              <li class="pill pill--quiet">nginx</li>
+              <li><a class="pill" href="https://github.com/Vikramprashar12/Google-Voice-Tesla-Integration">GitHub &#8599;</a></li>
+              <li><a class="pill" href="https://www.linkedin.com/feed/update/urn:li:activity:7519200697045790720/">Demo &#8599;</a></li>
+            </ul>
+          </article>
           <article class="card rvi">
             <div class="card__cover"
               ><img
@@ -251,6 +273,26 @@
               <li class="pill pill--quiet">VBA</li>
             </ul>
           </article>
+          <article class="card rvi">
+            <h3 class="h3">Faulty Tire Predictor</h3>
+            <p class="body">ResNet-based transfer-learning model that classifies tire defects from images, raising detection accuracy by 15% over the baseline classifier. OpenCV augmentation doubled the training dataset.</p>
+            <ul class="tags">
+              <li class="pill pill--quiet">TensorFlow</li>
+              <li class="pill pill--quiet">Keras</li>
+              <li class="pill pill--quiet">scikit-learn</li>
+              <li class="pill pill--quiet">OpenCV</li>
+              <li class="pill pill--quiet">Pandas</li>
+            </ul>
+          </article>
+          <article class="card rvi">
+            <h3 class="h3">Self-Serve Kiosk</h3>
+            <p class="body">Ordering kiosk built by a 4-person team with separate customer and business-owner interfaces and role-based authentication. Earned a 100% grade as the final course project.</p>
+            <ul class="tags">
+              <li class="pill pill--quiet">Java</li>
+              <li class="pill pill--quiet">JavaFX</li>
+              <li class="pill pill--quiet">XML</li>
+            </ul>
+          </article>
         </div>
       </section>
 
@@ -260,41 +302,36 @@
           <article class="timeline__row rvi">
             <p class="label">2025 &mdash; now</p>
             <div>
-              <h3 class="h3">Data Engineer <em>(Reporting and Analytics)</em> &middot; Hydro One</h3>
+              <h3 class="h3">Backend Software Engineer &middot; Hydro One</h3>
               <ul class="timeline__list">
-                <li
-                  >Built <strong>automated data pipelines</strong> and analytics solutions in <strong>Python and SQL</strong> for operational
-                  reporting, improving delivery efficiency by <strong>85%</strong> and increasing VP/Director+ access to actionable insights</li
-                >
-                <li>
-                  Designed <strong>7+ enhancements</strong> to Python-based automation scripts and SQL queries for data transformation and file
-                  manipulation to support load procedures for dashboard visualizations in <strong>PowerBI</strong>
-                </li>
-                <li>
-                  Demonstrated ability to analyze complex data and present findings clearly to support daily stakeholder activities related to
-                  <strong>Workforce Planning</strong>, <strong>Budget Planning and Forecasting</strong>, and <strong>Supply Chain</strong> trends
-                </li>
+                <li>Engineer a <strong>survey ingestion pipeline</strong> that merges Qualtrics and SuccessFactors data using 4 Python jobs and <strong>Power Query</strong>, cutting the survey data upload across 4 teams from <strong>6 weeks to 2 days</strong></li>
+                <li>Migrate the Employee Engagement Survey eligibility dataset to the HR source-of-truth tables and rebuild it as an automated, documented <strong>ETL pipeline</strong>, cutting the eligibility error rate by <strong>97%</strong></li>
+                <li>Modified 20+ measures that feed Power BI datasets, speeding up dashboard refreshes by <strong>20%</strong> for HR analytics reporting used across the organization</li>
+                <li>Model <strong>DAX measures</strong> and <strong>row-level security</strong> across <strong>2M+ HR records</strong> for 70+ stakeholders a month, and rewrite time-in-role logic to run over a 400K+ row movements table</li>
               </ul>
             </div>
           </article>
           <article class="timeline__row rvi">
             <p class="label">2023 &mdash; 2024</p>
             <div>
-              <h3 class="h3">Software Engineer <em>(Streetlighting Operations)</em> &middot; Toronto Hydro</h3>
+              <h3 class="h3">Data Engineering Intern &middot; Toronto Hydro</h3>
               <ul class="timeline__list">
-                <li
-                  >Developed <strong>automated data pipelines</strong> for data ETL and reporting in
-                  <strong>Apache Airflow, Python, MySQL, and Git</strong>, driving over <strong>$50,000</strong> in annual cost savings</li
-                >
-                <li
-                  >Built <strong>30+ operational reporting metrics</strong> and data visualizations in Python and MySQL, improving decision-making
-                  efficiency by <strong>50%</strong> and reducing project duration by <strong>25%</strong></li
-                >
-                <li
-                  >Implemented <strong>2 relational database schemas</strong> to streamline ETL pipeline sub-processes and support daily workflow
-                  orchestration across streetlighting operations</li
-                >
+                <li>Automated first-pass code review with <strong>Python scripts and GitHub Copilot</strong>, flagging issues before peer review and saving an estimated <strong>$50,000+</strong> in engineering productivity</li>
+                <li>Constructed <strong>30+ operational reporting metrics</strong> and visualizations from MySQL queries and Python, giving project teams ready-made views that cut project preparation time by <strong>13%</strong></li>
+                <li>Designed reporting data models and an end-to-end <strong>ETL pipeline</strong> in <strong>Python and SQL</strong> that refreshes daily streetlighting workflow data for operational reporting</li>
               </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="education">
+        <h2 class="h2 rv">Education</h2>
+        <div class="timeline">
+          <article class="timeline__row rvi">
+            <p class="label">Degree</p>
+            <div>
+              <h3 class="h3">Bachelor of Engineering, Computer Engineering &middot; Toronto Metropolitan University</h3>
+              <p class="body">Relevant coursework: Data Structures and Algorithms, Software &amp; Database Engineering, AI and Machine Learning</p>
             </div>
           </article>
         </div>
