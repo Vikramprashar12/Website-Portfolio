@@ -256,6 +256,9 @@ main > .section:last-child {
 .grid--2 {
 	grid-template-columns: repeat(2, 1fr);
 }
+.grid--3 {
+	grid-template-columns: repeat(3, 1fr);
+}
 .grid--4 {
 	grid-template-columns: repeat(4, 1fr);
 	margin-top: var(--space-md);
@@ -372,6 +375,14 @@ main > .section:last-child {
 }
 .card__cover.is-empty img {
 	display: none;
+}
+.card__cover--stat {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-xs);
+	text-align: center;
 }
 .card--stat {
 	gap: var(--space-xs);
@@ -679,6 +690,9 @@ main > .section:last-child {
 	}
 	.grid--4 {
 		grid-template-columns: repeat(2, 1fr);
+	}
+	.grid--3 {
+		grid-template-columns: 1fr;
 	}
 	.contact {
 		gap: var(--space-xl);
