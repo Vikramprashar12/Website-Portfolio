@@ -18,8 +18,8 @@
     <header class="nav">
       <a class="nav__mark" href="#top"><img class="nav__mark-logo" src="assets/logo.svg" alt="" width="23" height="26" /> Vikram Prashar </a>
       <nav class="nav__links" id="nav-links" aria-label="Sections">
+        <a href="#experience">Experience</a>
         <a href="#work">Projects</a>
-        <a href="#experience"> Experience </a>
         <a href="https://github.com/Vikramprashar12">GitHub</a>
         <a href="https://www.linkedin.com/in/vprashar/">LinkedIn</a>
         <a class="btn btn--ghost" href="./assets/Vikram Prashar.pdf" download> Résumé &darr;</a>
@@ -30,11 +30,19 @@
     </header>
 
     <main id="top">
-      <section class="hero rv">
+      <section class="hero">
         <div class="hero__text">
-          <p class="pill"><span class="pill__dot" aria-hidden="true"></span>Open to roles</p>
           <h1 class="hero__name">Vikram<br /><span>Prashar</span></h1>
-          <p class="hero__lede">I turn multi-month manual processes into five-click operations. Backend Developer</p>
+          <p class="hero__lede">I turn multi-month manual processes into five-click operations.</p>
+          <a class="now" href="#experience">
+            <img class="now__logo" src="assets/H1-logo.svg" alt="" />
+            <span class="now__text">
+              <span class="label">Currently</span>
+              <span>Backend Developer at Hydro One</span>
+              <span class="now__meta">Building HR analytics data pipelines &middot; since 2025</span>
+            </span>
+            <span class="now__arrow" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
         <div class="hero__portrait para">
           <img
@@ -47,13 +55,58 @@
         </div>
       </section>
 
-      <section class="strip rv" aria-label="Currently">
-        <p class="label label--bright">Currently</p>
-        <p class="strip__text">Backend Developer — Building data pipelines for HR analytics.</p>
-
-        <p class="pill pill--quiet">
-          <span class="strip__logo"><img src="./assets/H1-logo.svg" alt="Hydro One Logo" class="inline-logo" loading="lazy" /></span> Since 2025
-        </p>
+      <section class="section" id="experience">
+        <h2 class="h2">Experience</h2>
+        <ol class="xp">
+          <li class="xp__role xp__role--now">
+            <div class="xp__head">
+              <p class="label">June 2025 &mdash; Present</p>
+              <h3 class="h3">Backend Developer <span>&middot; Hydro One</span></h3>
+            </div>
+            <ul class="xp__wins">
+              <li class="xp__win">
+                <p class="xp__metric"><span class="xp__num">2 days</span><span class="xp__cap">down from 6 weeks</span></p>
+                <p class="body">Architected and deployed a modular ingestion pipeline of 4 Python jobs that merges Qualtrics and SuccessFactors data with validation checks and logging, cutting survey data upload across 4 teams from 6 weeks to 2 days</p>
+              </li>
+              <li class="xp__win">
+                <p class="xp__metric"><span class="xp__num">20%</span><span class="xp__cap">faster refreshes</span></p>
+                <p class="body">Cut dashboard refresh times by 20% across the organization by building 2 Flask REST APIs with authentication, pagination and error handling that feed Power BI</p>
+              </li>
+              <li class="xp__win">
+                <p class="xp__metric"><span class="xp__num">97%</span><span class="xp__cap">fewer eligibility errors</span></p>
+                <p class="body">Migrated the annual survey eligibility dataset to SuccessFactors and rebuilt it as an automated pipeline orchestrated by Claude Code agents, cutting the eligibility error rate by 97%, with sign-off from 2 VPs</p>
+              </li>
+              <li class="xp__win">
+                <p class="xp__metric"><span class="xp__num">2M+</span><span class="xp__cap">records secured</span></p>
+                <p class="body">Designed row-level security in Power BI across 2M+ records for 70+ stakeholders a month, restricting each viewer to the data they are cleared to see</p>
+              </li>
+              <li class="xp__win">
+                <p class="xp__metric"><span class="xp__num">10%</span><span class="xp__cap">of tenures corrected</span></p>
+                <p class="body">Rewrote time-in-role business logic over a 400K+ row movements table, modeling relief assignments and boomerang rehires and correcting tenure for 10% of employees org-wide</p>
+              </li>
+            </ul>
+          </li>
+          <li class="xp__role">
+            <div class="xp__head">
+              <p class="label">Sept 2023 &mdash; Aug 2024</p>
+              <h3 class="h3">Backend Developer <span>&middot; Toronto Hydro</span></h3>
+            </div>
+            <ul class="xp__wins">
+              <li class="xp__win">
+                <p class="xp__metric"><span class="xp__num">20 hrs</span><span class="xp__cap">saved a month</span></p>
+                <p class="body">Automated first-pass code review with Python scripts and GitHub Copilot, flagging issues before peer review and saving an estimated 20 engineering hours a month</p>
+              </li>
+              <li class="xp__win">
+                <p class="xp__metric"><span class="xp__num">3 hrs</span><span class="xp__cap">saved a week</span></p>
+                <p class="body">Cut project preparation time by 3 hours per week by taking ownership of the pole replacement program while documenting written eligibility criteria over 3 iterations, eliminating manual field selection</p>
+              </li>
+              <li class="xp__win">
+                <p class="xp__metric"><span class="xp__num">1,700+</span><span class="xp__cap">projects synced daily</span></p>
+                <p class="body">Designed reporting data models and an end-to-end Python and SQL ETL pipeline that incrementally syncs 1,700+ ClickUp projects daily with idempotent upserts, building a scalable foundation for operational reporting</p>
+              </li>
+            </ul>
+          </li>
+        </ol>
       </section>
 
       <section class="section rv" aria-label="Technical Skills">
@@ -188,35 +241,6 @@
         </div>
       </section>
 
-      <section class="section" id="experience">
-        <h2 class="h2 rv">Experience</h2>
-        <div class="timeline">
-          <article class="timeline__row rvi">
-            <p class="label">2025 &mdash; now</p>
-            <div>
-              <h3 class="h3">Backend Developer &middot; Hydro One</h3>
-              <ul class="timeline__list">
-                <li>Architected and deployed a modular ingestion pipeline of 4 Python jobs that merges Qualtrics and SuccessFactors data with validation checks and logging, cutting survey data upload across 4 teams <strong>from 6 weeks to 2 days</strong></li>
-                <li><strong>Cut dashboard refresh times by 20%</strong> across the organization by building 2 Flask REST APIs with authentication, pagination and error handling that feed Power BI</li>
-                <li>Migrated the annual survey eligibility dataset to SuccessFactors and rebuilt it as an automated pipeline <strong>orchestrated by Claude Code agents</strong>, cutting the eligibility <strong>error rate by 97%</strong>, with sign-off from 2 VPs</li>
-                <li>Designed row-level security in Power BI across <strong>2M+ records</strong> for <strong>70+ stakeholders a month</strong>, restricting each viewer to the data they are cleared to see</li>
-                <li>Rewrote time-in-role business logic over a <strong>400K+ row</strong> movements table, modeling relief assignments and boomerang rehires and <strong>correcting tenure for 10%</strong> of employees org-wide</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline__row rvi">
-            <p class="label">2023 &mdash; 2024</p>
-            <div>
-              <h3 class="h3">Backend Developer &middot; Toronto Hydro</h3>
-              <ul class="timeline__list">
-                <li>Automated first-pass code review with Python scripts and GitHub Copilot, flagging issues before peer review and saving an estimated <strong>20 engineering hours</strong> a month</li>
-                <li>Cut project preparation time by <strong>3 hours per week</strong> by taking ownership of the pole replacement program while documenting written eligibility criteria over 3 iterations, eliminating manual field selection</li>
-                <li>Designed reporting data models and an end-to-end Python and SQL ETL pipeline that <strong>incrementally syncs 1,700+ ClickUp projects daily</strong> with idempotent upserts, building a scalable foundation for operational reporting</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </section>
       <section class="section" id="education">
         <h2 class="h2 rv">Education</h2>
         <div class="timeline">

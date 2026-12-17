@@ -12,40 +12,120 @@ links.addEventListener('click', e => {
   }
 });
 
-// Scroll reveal fallback for browsers without scroll-driven animations (Safari, Firefox)
-if (!CSS.supports('animation-timeline', 'view()')) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
+// Pop each block in the first time it scrolls into view
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
         entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.rv, .rvi').forEach(el => io.observe(el));
+        reveal.unobserve(entry.target);
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  document.querySelectorAll('.rv, .rvi, .xp__head, .xp__win').forEach(el => {
+    if (el.querySelector('.rvi')) return; // its children pop in on their own
+    // cards sharing a row follow one another
+    if (el.parentElement.classList.contains('grid')) {
+      el.style.animationDelay = `${[...el.parentElement.children].indexOf(el) * 0.12}s`;
+    }
+    el.classList.add('pop');
+    reveal.observe(el);
+  });
 }
 
-// Contact form: posts to the action URL (Formspree by default). Falls back to mailto if unconfigured.
-const form = document.getElementById('contact-form');
-const note = document.getElementById('form-note');
-form.addEventListener('submit', async e => {
-  const data = new FormData(form);
-  if (form.action.includes('YOUR_FORM_ID')) {
-    e.preventDefault();
-    const email = encodeURIComponent(String(data.get('email') || ''));
-    const body = encodeURIComponent(String(data.get('message') || '') + '\n\n— ' + email);
-    window.location.href = `mailto:you@email.com?subject=Portfolio enquiry&body=${body}`;
-    note.textContent = 'Opening your email client — set a form endpoint in index.html to send from the page.';
-    return;
-  }
-  e.preventDefault();
-  note.textContent = 'Sending…';
-  try {
-    const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error('Request failed');
-    form.reset();
-    note.textContent = 'Thanks — message received. I reply within a day or two.';
-  } catch {
-    note.textContent = 'That did not send. Email you@email.com directly and it will reach me.';
-  }
+// Card spotlight follows the cursor
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - box.left}px`);
+    card.style.setProperty('--my', `${e.clientY - box.top}px`);
+  });
 });
+
+// Highlight the nav link for the section in view
+const navObserver = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      const link = links.querySelector(`a[href="#${entry.target.id}"]`);
+      if (link) link.classList.toggle('is-active', entry.isIntersecting);
+    });
+  },
+  { rootMargin: '-45% 0px -45% 0px' },
+);
+document.querySelectorAll('#work, #experience').forEach(section => navObserver.observe(section));
+
+// Count the big numbers up the first time they appear
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const countObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        countObserver.unobserve(entry.target);
+        const el = entry.target;
+        const final = el.textContent;
+        const [, number, suffix] = final.match(/^([\d,.]+)(.*)$/) || [];
+        if (!number) return;
+        const target = Number(number.replace(/,/g, ''));
+        const decimals = (number.split('.')[1] || '').length;
+        const start = performance.now();
+        const tick = now => {
+          const t = Math.min((now - start) / 1200, 1);
+          const value = target * (1 - Math.pow(1 - t, 3));
+          el.textContent =
+            t < 1 ? value.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix : final;
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    },
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll('.stat').forEach(el => countObserver.observe(el));
+}
+
+// Custom cursor, only where there is a real mouse and motion is welcome
+if (window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  const dot = document.createElement('div');
+  const ring = document.createElement('div');
+  dot.className = 'cursor-dot';
+  ring.className = 'cursor-ring';
+  dot.setAttribute('aria-hidden', 'true');
+  ring.setAttribute('aria-hidden', 'true');
+  document.body.append(dot, ring);
+
+  let x = 0;
+  let y = 0;
+  let ringX = 0;
+  let ringY = 0;
+  let frame = 0;
+  const follow = () => {
+    ringX += (x - ringX) * 0.18;
+    ringY += (y - ringY) * 0.18;
+    ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+    frame = Math.abs(x - ringX) + Math.abs(y - ringY) > 0.1 ? requestAnimationFrame(follow) : 0;
+  };
+  const show = visible => {
+    dot.classList.toggle('is-visible', visible);
+    ring.classList.toggle('is-visible', visible);
+  };
+
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (!document.documentElement.classList.contains('has-cursor')) {
+      document.documentElement.classList.add('has-cursor');
+      ringX = e.clientX;
+      ringY = e.clientY;
+    }
+    x = e.clientX;
+    y = e.clientY;
+    dot.style.transform = `translate(${x}px, ${y}px)`;
+    show(true);
+    if (!frame) frame = requestAnimationFrame(follow);
+  });
+  document.addEventListener('pointerover', e => ring.classList.toggle('is-hover', !!e.target.closest('a, button')));
+  document.addEventListener('pointerdown', () => ring.classList.add('is-down'));
+  document.addEventListener('pointerup', () => ring.classList.remove('is-down'));
+  document.documentElement.addEventListener('pointerleave', () => show(false));
+}
